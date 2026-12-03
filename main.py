@@ -1,4 +1,4 @@
-
+import os
 import secrets
 
 from fastapi import FastAPI, Request, Depends, HTTPException, Query
@@ -124,6 +124,45 @@ def seed_services():
             db.commit()
 
 seed_services()
+# ==========================================
+# ОНЛАЙН ӘКІМШІ АККАУНТЫН ЖАСАУ
+# ==========================================
+
+def seed_admin():
+    password = os.getenv("ADMIN_PASSWORD")
+
+    if not password:
+        return
+
+    if len(password) < 12 or len(password.encode()) > 72:
+        raise RuntimeError("Invalid admin password length")
+
+    with SessionLocal() as db:
+
+        admin = db.query(User).filter(
+            User.email == "admin@qanat.kz"
+        ).first()
+
+        if admin is None:
+            admin = User(
+                name="Administrator",
+                email="admin@qanat.kz",
+                password=hash_password(password),
+                role="admin"
+            )
+
+            db.add(admin)
+
+        elif admin.role != "admin":
+            raise RuntimeError("Admin email is already occupied")
+
+        elif not verify_password(password, admin.password):
+            admin.password = hash_password(password)
+
+        db.commit()
+
+
+seed_admin()
 
 # ==========================================
 # БАСТЫ БЕТ
