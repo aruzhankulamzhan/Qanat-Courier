@@ -1,102 +1,1981 @@
+
 <!DOCTYPE html>
 <html lang="kk">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Qanat Courier</title>
+
 <style>
-:root{--navy:#142035;--navy2:#1d2b43;--accent:#f59e0b;--bg:#f3f5f9;--text:#182337;--muted:#64748b;--line:#e5eaf0;--green:#16865a;--blue:#2563eb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 'Segoe UI',Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}a{color:inherit}h1,h2,h3,p{margin:0}h1{font-size:26px;line-height:1.2}h2{font-size:18px}h3{font-size:16px}.muted{color:var(--muted)}.hidden,[hidden]{display:none!important}.layout{min-height:100vh}.sidebar{width:246px;position:fixed;inset:0 auto 0 0;background:linear-gradient(155deg,#101a2b,#1c2b43);color:#c5cedb;padding:25px 15px;display:flex;flex-direction:column;overflow:auto;z-index:5}.brand{display:flex;gap:12px;align-items:center;padding:0 10px 30px;color:white}.brand-mark{width:42px;height:42px;border-radius:11px;background:var(--accent);color:#142035;display:grid;place-items:center;font-size:24px}.brand strong{font-size:21px;line-height:1.1;display:block}.brand small{font-size:10px;letter-spacing:2.2px;color:#fbbf24}.nav-label{font-size:10px;letter-spacing:1.6px;color:#8494ab;padding:14px 12px 8px;text-transform:uppercase}.nav{display:grid;gap:4px}.nav button{display:flex;gap:12px;align-items:center;text-align:left;width:100%;color:#d9e0eb;border:0;background:transparent;padding:11px 12px;border-radius:8px;min-height:44px;font-weight:500}.nav button:hover{background:#ffffff12}.nav button.active{background:#ffffff14;color:#ffc259;box-shadow:inset 3px 0 var(--accent)}.nav-icon{font-size:17px;width:20px;text-align:center}.side-footer{margin-top:auto;padding:22px 10px 0;color:#94a3b8;font-size:12px}.side-note{margin-bottom:18px;background:#ffffff0d;border:1px solid #ffffff10;border-radius:12px;padding:14px;color:#dce3ed}.side-note strong{display:block;color:#ffc259;margin-bottom:5px}.main{margin-left:246px;padding:25px 30px 40px;max-width:1800px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:25px}.topbar-right{display:flex;align-items:center;gap:12px}.profile{display:flex;align-items:center;gap:10px}.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#e3e9f4;color:#34496c;font-weight:bold}.profile-name{font-weight:700}.profile-role{font-size:12px;color:var(--muted)}.menu-toggle{display:none}.section{display:none}.section.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 16px}.section-head p{margin-top:5px}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 2px 6px #17233a06;margin-bottom:18px}.panel h2{margin-bottom:12px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--accent);border:1px solid var(--accent);border-radius:7px;padding:9px 14px;color:#1f2937;font-weight:600;text-decoration:none}.btn:hover{filter:brightness(.96)}.btn.light{background:#fff;border-color:#dce3ec;color:#334155}.btn.danger{background:#fff0f0;color:#b42334;border-color:#f4c9cc}.btn.small{font-size:12px;padding:7px 10px}.btn.dark{background:var(--navy);color:white;border-color:var(--navy)}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.hero{background:linear-gradient(125deg,#16243b,#234771);border-radius:15px;color:white;padding:30px;margin-bottom:20px;display:grid;grid-template-columns:1.1fr 1fr;gap:25px;align-items:center}.hero .eyebrow{color:#ffc259;font-weight:600;font-size:12px;letter-spacing:1px;margin-bottom:12px}.hero h2{font-size:30px;line-height:1.25;margin-bottom:12px}.hero p{color:#d5dfed;margin-bottom:18px}.hero-form{background:#ffffff12;border:1px solid #ffffff2c;border-radius:12px;padding:18px}.hero-form h3{margin-bottom:12px}.hero-form label{color:white}.hero .btn{white-space:nowrap}.form-row{display:flex;gap:8px;align-items:center}.form-row input{flex:1;min-width:0}.field{display:grid;gap:6px;margin-bottom:12px}.field label,label.field-label{font-size:12px;font-weight:600;color:#526178}input,select,textarea{width:100%;border:1px solid #dce3ec;background:white;border-radius:7px;color:var(--text);padding:10px 12px;min-height:42px}textarea{min-height:90px;resize:vertical}.grid{display:grid;gap:16px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.stat{background:white;border:1px solid var(--line);border-radius:11px;padding:17px;display:flex;align-items:flex-start;gap:12px;min-height:108px}.stat-icon{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:20px;flex-shrink:0;background:#fff3dd;color:#b86d00}.stat-icon.green{background:#e7f6ee;color:#16865a}.stat-icon.blue{background:#e8f1fd;color:#2563eb}.stat-icon.purple{background:#f1eafe;color:#8055bb}.stat-label{font-size:12px;color:var(--muted);margin:0 0 4px}.stat-value{font-size:23px;line-height:1.25;font-weight:750;overflow-wrap:anywhere}.stat-sub{font-size:11px;color:var(--muted);margin-top:6px}.analytics{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}.chart{height:174px;display:flex;gap:10px;align-items:stretch;padding-top:12px}.bar-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-width:0}.bar-space{height:124px;width:100%;display:flex;align-items:flex-end;justify-content:center;background:repeating-linear-gradient(to top,transparent 0,transparent 30px,#edf0f5 30px,#edf0f5 31px)}.bar{width:58%;max-width:36px;background:#f2a326;border-radius:5px 5px 0 0;min-height:2px}.bar-value{font-size:11px;color:#526178}.bar-label{font-size:10px;color:var(--muted)}.donut-wrap{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:12px 0}.donut{width:142px;height:142px;border-radius:50%;background:#e9edf3;display:grid;place-items:center;flex-shrink:0}.donut-hole{width:98px;height:98px;border-radius:50%;background:white;display:grid;place-content:center;text-align:center}.donut-hole strong{font-size:24px}.legend{display:grid;gap:10px;flex:1;min-width:110px}.legend-item{display:flex;align-items:center;gap:8px;font-size:12px}.dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}.legend-item strong{margin-left:auto}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}th{background:#f7f9fc;color:#64748b;font-size:12px;font-weight:600;padding:12px 10px}td{padding:13px 10px;border-bottom:1px solid #eef1f5;vertical-align:middle}tr:last-child td{border-bottom:0}td.wrap-cell{white-space:normal;min-width:150px}.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:#eaf0f8;color:#39516e;font-size:11px;font-weight:650}.pill.done{background:#e2f6ec;color:#15734d}.pill.moving{background:#e7efff;color:#2453b3}.pill.pending{background:#fff1d8;color:#945b0b}.filters{display:grid;grid-template-columns:1.4fr 1fr .8fr .8fr;gap:12px}.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}.service-card{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;min-height:210px;gap:9px}.service-card .service-icon{font-size:25px;background:#fff4df;border-radius:10px;width:48px;height:48px;display:grid;place-items:center}.service-card .price{font-size:23px;font-weight:750;color:var(--blue);margin-top:auto}.pagination{display:flex;justify-content:center;gap:12px;align-items:center;margin:20px 0}.notice{padding:12px;border-radius:7px;margin-top:10px;background:#eaf2ff;color:#2453a0;overflow-wrap:anywhere}.notice.error{background:#fff0f0;color:#a22635}.empty{color:var(--muted);padding:25px;text-align:center}.history{padding-left:16px}.history-item{position:relative;border-left:2px solid #dbe5f1;padding:0 0 22px 21px}.history-item:before{content:'';position:absolute;left:-7px;top:4px;width:12px;height:12px;background:var(--accent);border:2px solid white;border-radius:50%}.history-item:last-child{padding-bottom:6px}.history-item p{margin-top:5px}.qty{display:flex;gap:10px;align-items:center}.total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:16px 0 0;font-size:19px;font-weight:700}.foot{margin-top:25px;color:var(--muted);font-size:12px;text-align:center}dialog{border:none;border-radius:14px;padding:25px;width:min(92vw,520px);box-shadow:0 15px 60px #0003}dialog::backdrop{background:#10182888}dialog h2{margin-bottom:14px}dialog p{margin-bottom:12px}.close-dialog{float:right}.screen-overlay{display:none}@media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.analytics{grid-template-columns:1fr}.main{padding:20px}.filters{grid-template-columns:repeat(2,1fr)}}@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:transform .2s}.sidebar.open{transform:translateX(0)}.main{margin-left:0;padding:16px}.menu-toggle{display:inline-flex}.topbar{align-items:flex-start}.topbar-right .profile{display:none}.hero{grid-template-columns:1fr;padding:22px}.hero h2{font-size:24px}.grid.two,.grid.three{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:12px;gap:7px}.stat-value{font-size:19px}.stat-icon{width:32px;height:32px;font-size:16px}.screen-overlay.open{display:block;position:fixed;inset:0;background:#0005;z-index:4}.filters{grid-template-columns:1fr}.section-head{flex-wrap:wrap}.form-row{flex-wrap:wrap}.form-row .btn{width:100%}}
+:root {
+    --navy:#142035;
+    --navy2:#1d2b43;
+    --accent:#f59e0b;
+    --bg:#f3f5f9;
+    --text:#182337;
+    --muted:#64748b;
+    --line:#e5eaf0;
+    --green:#16865a;
+    --blue:#2563eb;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 'Segoe UI',Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1{font-size:26px;line-height:1.2}
+h2{font-size:18px}
+h3{font-size:16px}
+.muted{color:var(--muted)}
+.hidden,[hidden]{display:none!important}
+.layout{min-height:100vh}
+
+.sidebar{
+    width:246px;
+    position:fixed;
+    inset:0 auto 0 0;
+    background:linear-gradient(155deg,#101a2b,#1c2b43);
+    color:#c5cedb;
+    padding:25px 15px;
+    display:flex;
+    flex-direction:column;
+    overflow:auto;
+    z-index:5
+}
+
+.brand{display:flex;gap:12px;align-items:center;padding:0 10px 30px;color:white}
+.brand-mark{width:42px;height:42px;border-radius:11px;background:var(--accent);color:#142035;display:grid;place-items:center;font-size:24px}
+.brand strong{font-size:21px;line-height:1.1;display:block}
+.brand small{font-size:10px;letter-spacing:2.2px;color:#fbbf24}
+.nav-label{font-size:10px;letter-spacing:1.6px;color:#8494ab;padding:14px 12px 8px;text-transform:uppercase}
+.nav{display:grid;gap:4px}
+.nav button{display:flex;gap:12px;align-items:center;text-align:left;width:100%;color:#d9e0eb;border:0;background:transparent;padding:11px 12px;border-radius:8px;min-height:44px;font-weight:500}
+.nav button:hover{background:#ffffff12}
+.nav button.active{background:#ffffff14;color:#ffc259;box-shadow:inset 3px 0 var(--accent)}
+.nav-icon{font-size:17px;width:20px;text-align:center}
+.side-footer{margin-top:auto;padding:22px 10px 0;color:#94a3b8;font-size:12px}
+.side-note{margin-bottom:18px;background:#ffffff0d;border:1px solid #ffffff10;border-radius:12px;padding:14px;color:#dce3ed}
+.side-note strong{display:block;color:#ffc259;margin-bottom:5px}
+.main{margin-left:246px;padding:25px 30px 40px;max-width:1800px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:25px}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.profile{display:flex;align-items:center;gap:10px}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#e3e9f4;color:#34496c;font-weight:bold}
+.profile-name{font-weight:700}
+.profile-role{font-size:12px;color:var(--muted)}
+.menu-toggle{display:none}
+.section{display:none}
+.section.active{display:block}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 16px}
+.section-head p{margin-top:5px}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 2px 6px #17233a06;margin-bottom:18px}
+.panel h2{margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--accent);border:1px solid var(--accent);border-radius:7px;padding:9px 14px;color:#1f2937;font-weight:600;text-decoration:none}
+.btn:hover{filter:brightness(.96)}
+.btn.light{background:#fff;border-color:#dce3ec;color:#334155}
+.btn.danger{background:#fff0f0;color:#b42334;border-color:#f4c9cc}
+.btn.small{font-size:12px;padding:7px 10px}
+.btn.dark{background:var(--navy);color:white;border-color:var(--navy)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hero{background:linear-gradient(125deg,#16243b,#234771);border-radius:15px;color:white;padding:30px;margin-bottom:20px;display:grid;grid-template-columns:1.1fr 1fr;gap:25px;align-items:center}
+.hero .eyebrow{color:#ffc259;font-weight:600;font-size:12px;letter-spacing:1px;margin-bottom:12px}
+.hero h2{font-size:30px;line-height:1.25;margin-bottom:12px}
+.hero p{color:#d5dfed;margin-bottom:18px}
+.hero-form{background:#ffffff12;border:1px solid #ffffff2c;border-radius:12px;padding:18px}
+.hero-form h3{margin-bottom:12px}
+.hero-form label{color:white}
+.hero .btn{white-space:nowrap}
+.form-row{display:flex;gap:8px;align-items:center}
+.form-row input{flex:1;min-width:0}
+.field{display:grid;gap:6px;margin-bottom:12px}
+.field label,label.field-label{font-size:12px;font-weight:600;color:#526178}
+input,select,textarea{width:100%;border:1px solid #dce3ec;background:white;border-radius:7px;color:var(--text);padding:10px 12px;min-height:42px}
+textarea{min-height:90px;resize:vertical}
+.grid{display:grid;gap:16px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.stat{background:white;border:1px solid var(--line);border-radius:11px;padding:17px;display:flex;align-items:flex-start;gap:12px;min-height:108px}
+.stat-icon{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:20px;flex-shrink:0;background:#fff3dd;color:#b86d00}
+.stat-icon.green{background:#e7f6ee;color:#16865a}
+.stat-icon.blue{background:#e8f1fd;color:#2563eb}
+.stat-icon.purple{background:#f1eafe;color:#8055bb}
+.stat-label{font-size:12px;color:var(--muted);margin:0 0 4px}
+.stat-value{font-size:23px;line-height:1.25;font-weight:750;overflow-wrap:anywhere}
+.stat-sub{font-size:11px;color:var(--muted);margin-top:6px}
+.analytics{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}
+.chart{height:174px;display:flex;gap:10px;align-items:stretch;padding-top:12px}
+.bar-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-width:0}
+.bar-space{height:124px;width:100%;display:flex;align-items:flex-end;justify-content:center;background:repeating-linear-gradient(to top,transparent 0,transparent 30px,#edf0f5 30px,#edf0f5 31px)}
+.bar{width:58%;max-width:36px;background:#f2a326;border-radius:5px 5px 0 0;min-height:2px}
+.bar-value{font-size:11px;color:#526178}
+.bar-label{font-size:10px;color:var(--muted)}
+.donut-wrap{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:12px 0}
+.donut{width:142px;height:142px;border-radius:50%;background:#e9edf3;display:grid;place-items:center;flex-shrink:0}
+.donut-hole{width:98px;height:98px;border-radius:50%;background:white;display:grid;place-content:center;text-align:center}
+.donut-hole strong{font-size:24px}
+.legend{display:grid;gap:10px;flex:1;min-width:110px}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:12px}
+.dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.legend-item strong{margin-left:auto}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}
+th{background:#f7f9fc;color:#64748b;font-size:12px;font-weight:600;padding:12px 10px}
+td{padding:13px 10px;border-bottom:1px solid #eef1f5;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.wrap-cell{white-space:normal;min-width:150px}
+.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:#eaf0f8;color:#39516e;font-size:11px;font-weight:650}
+.pill.done{background:#e2f6ec;color:#15734d}
+.pill.moving{background:#e7efff;color:#2453b3}
+.pill.pending{background:#fff1d8;color:#945b0b}
+.filters{display:grid;grid-template-columns:1.4fr 1fr .8fr .8fr;gap:12px}
+.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.service-card{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;min-height:210px;gap:9px}
+.service-card .service-icon{font-size:25px;background:#fff4df;border-radius:10px;width:48px;height:48px;display:grid;place-items:center}
+.service-card .price{font-size:23px;font-weight:750;color:var(--blue);margin-top:auto}
+.pagination{display:flex;justify-content:center;gap:12px;align-items:center;margin:20px 0}
+.notice{padding:12px;border-radius:7px;margin-top:10px;background:#eaf2ff;color:#2453a0;overflow-wrap:anywhere}
+.notice.error{background:#fff0f0;color:#a22635}
+.empty{color:var(--muted);padding:25px;text-align:center}
+.history{padding-left:16px}
+.history-item{position:relative;border-left:2px solid #dbe5f1;padding:0 0 22px 21px}
+.history-item:before{content:'';position:absolute;left:-7px;top:4px;width:12px;height:12px;background:var(--accent);border:2px solid white;border-radius:50%}
+.history-item:last-child{padding-bottom:6px}
+.history-item p{margin-top:5px}
+.qty{display:flex;gap:10px;align-items:center}
+.total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:16px 0 0;font-size:19px;font-weight:700}
+.foot{margin-top:25px;color:var(--muted);font-size:12px;text-align:center}
+dialog{border:none;border-radius:14px;padding:25px;width:min(92vw,520px);box-shadow:0 15px 60px #0003}
+dialog::backdrop{background:#10182888}
+dialog h2{margin-bottom:14px}
+dialog p{margin-bottom:12px}
+.close-dialog{float:right}
+.screen-overlay{display:none}
+
+/* Жаңа кіру және тіркелу дизайны */
+
+#guestPanel{
+    width:100%;
+    max-width:440px;
+    margin:40px auto;
+}
+
+.auth-card{
+    padding:32px;
+    border-radius:20px;
+    box-shadow:0 8px 35px #1420350d;
+}
+
+.auth-logo{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    margin-bottom:25px;
+}
+
+.auth-logo strong{
+    font-size:26px;
+    display:block;
+    color:var(--navy);
+    line-height:1.1;
+}
+
+.auth-logo small{
+    color:#b77910;
+    letter-spacing:3px;
+}
+
+.auth-card h2{
+    text-align:center;
+    font-size:24px;
+    margin-bottom:8px;
+}
+
+.auth-description{
+    text-align:center;
+    color:var(--muted);
+    margin-bottom:25px;
+}
+
+.auth-card input{
+    border-radius:12px;
+    min-height:50px;
+    padding:13px;
+}
+
+.auth-card .field{
+    margin-bottom:16px;
+}
+
+.auth-card form .btn{
+    width:100%;
+    min-height:46px;
+    border-radius:24px;
+    font-size:15px;
+    margin-top:6px;
+}
+
+.auth-switch{
+    border-top:1px solid var(--line);
+    margin-top:24px;
+    padding-top:20px;
+    text-align:center;
+}
+
+.auth-switch p{
+    margin-bottom:12px;
+    color:var(--muted);
+}
+
+.auth-switch button{
+    width:100%;
+    border:1px solid var(--accent);
+    background:white;
+    border-radius:24px;
+    padding:12px;
+    color:#a16207;
+    font-weight:600;
+}
+
+.auth-switch button:hover{
+    background:#fff7e6;
+}
+
+@media(max-width:1100px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .analytics{grid-template-columns:1fr}
+    .main{padding:20px}
+    .filters{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:760px){
+    .sidebar{transform:translateX(-100%);transition:transform .2s}
+    .sidebar.open{transform:translateX(0)}
+    .main{margin-left:0;padding:16px}
+    .menu-toggle{display:inline-flex}
+    .topbar{align-items:flex-start}
+    .topbar-right .profile{display:none}
+    .hero{grid-template-columns:1fr;padding:22px}
+    .hero h2{font-size:24px}
+    .grid.two,.grid.three{grid-template-columns:1fr}
+    .stats{gap:9px}
+    .stat{padding:12px;gap:7px}
+    .stat-value{font-size:19px}
+    .stat-icon{width:32px;height:32px;font-size:16px}
+    .screen-overlay.open{display:block;position:fixed;inset:0;background:#0005;z-index:4}
+    .filters{grid-template-columns:1fr}
+    .section-head{flex-wrap:wrap}
+    .form-row{flex-wrap:wrap}
+    .form-row .btn{width:100%}
+    .auth-card{padding:22px}
+    #guestPanel{margin:20px auto}
+}
 </style>
 </head>
+
 <body>
+
 <div class="layout">
 <div id="overlay" class="screen-overlay"></div>
+
 <aside class="sidebar" id="sidebar">
-<div class="brand"><div class="brand-mark">▰</div><div><strong>Qanat</strong><small>COURIER</small></div></div>
+
+<div class="brand">
+    <div class="brand-mark">▰</div>
+    <div>
+        <strong>Qanat</strong>
+        <small>COURIER</small>
+    </div>
+</div>
+
 <div class="nav-label">Негізгі мәзір</div>
+
 <nav class="nav" id="navigation">
-<button data-view="home"><span class="nav-icon">⌂</span>Басты бет</button>
-<button data-view="dashboard" data-role="auth" hidden><span class="nav-icon">▦</span>Басқару тақтасы</button>
-<button data-view="services"><span class="nav-icon">▣</span>Қызметтер каталогы</button>
-<button data-view="tracking"><span class="nav-icon">⌕</span>Жеткізілімді бақылау</button>
-<button data-view="cart" data-role="customer" hidden><span class="nav-icon">🛒</span>Менің себетім <span id="cartBadge"></span></button>
-<button data-view="orders" data-role="auth" hidden><span class="nav-icon">☷</span><span id="ordersNav">Менің тапсырыстарым</span></button>
-<button data-view="manage-services" data-role="admin" hidden><span class="nav-icon">▤</span>Қызметтерді басқару</button>
-<button data-view="categories" data-role="admin" hidden><span class="nav-icon">▧</span>Санаттарды басқару</button>
-<button data-view="account"><span class="nav-icon">◉</span>Жеке кабинет</button>
-<button data-view="contacts"><span class="nav-icon">ⓘ</span>Байланыс</button>
+    <button data-view="home"><span class="nav-icon">⌂</span>Басты бет</button>
+    <button data-view="dashboard" data-role="auth" hidden><span class="nav-icon">▦</span>Басқару тақтасы</button>
+    <button data-view="services"><span class="nav-icon">▣</span>Қызметтер каталогы</button>
+    <button data-view="tracking"><span class="nav-icon">⌕</span>Жеткізілімді бақылау</button>
+    <button data-view="cart" data-role="customer" hidden><span class="nav-icon">🛒</span>Менің себетім <span id="cartBadge"></span></button>
+    <button data-view="orders" data-role="auth" hidden><span class="nav-icon">☷</span><span id="ordersNav">Менің тапсырыстарым</span></button>
+    <button data-view="manage-services" data-role="admin" hidden><span class="nav-icon">▤</span>Қызметтерді басқару</button>
+    <button data-view="categories" data-role="admin" hidden><span class="nav-icon">▧</span>Санаттарды басқару</button>
+    <button data-view="account"><span class="nav-icon">◉</span>Жеке кабинет</button>
+    <button data-view="contacts"><span class="nav-icon">ⓘ</span>Байланыс</button>
 </nav>
-<div class="side-footer"><div class="side-note"><strong>Жылдам әрі сенімді</strong>Сәлемдемеңіздің мәртебесін онлайн бақылаңыз.</div>© 2026 Qanat Courier</div>
+
+<div class="side-footer">
+    <div class="side-note">
+        <strong>Жылдам әрі сенімді</strong>
+        Сәлемдемеңіздің мәртебесін онлайн бақылаңыз.
+    </div>
+    © 2026 Qanat Courier
+</div>
 </aside>
+
 <main class="main">
-<header class="topbar"><div><div class="muted" id="breadcrumb">Qanat Courier / Басты бет</div><h1 id="pageTitle">Басты бет</h1></div><div class="topbar-right"><button class="btn light menu-toggle" id="menuToggle">☰ Мәзір</button><div class="profile"><div class="avatar" id="avatar">Q</div><div><div class="profile-name" id="profileName">Қонақ</div><div class="profile-role" id="profileRole">Жүйеге кірмеген</div></div></div><button class="btn light" id="headerAccount">Кіру</button></div></header>
+
+<header class="topbar">
+    <div>
+        <div class="muted" id="breadcrumb">Qanat Courier / Басты бет</div>
+        <h1 id="pageTitle">Басты бет</h1>
+    </div>
+
+    <div class="topbar-right">
+        <button class="btn light menu-toggle" id="menuToggle">☰ Мәзір</button>
+        <div class="profile">
+            <div class="avatar" id="avatar">Q</div>
+            <div>
+                <div class="profile-name" id="profileName">Қонақ</div>
+                <div class="profile-role" id="profileRole">Жүйеге кірмеген</div>
+            </div>
+        </div>
+        <button class="btn light" id="headerAccount">Кіру</button>
+    </div>
+</header>
+
+<!-- Басты бет -->
+
 <section class="section active" id="view-home">
-<div class="hero"><div><div class="eyebrow">QANAT COURIER · ЖЕТКІЗУ ҚЫЗМЕТІ</div><h2>Сәлемдемеңізді оңай және сенімді жеткізіңіз</h2><p>Қызмет таңдаңыз, тапсырыс беріңіз және жеткізілімнің әр кезеңін бір жерден бақылаңыз.</p><button class="btn" data-go="services">Қызметтерді қарау →</button></div><form id="homeTrack" class="hero-form"><h3>Сәлемдемені қадағалау</h3><label for="homeNumber">Трек-нөмір</label><div class="form-row" style="margin-top:8px"><input id="homeNumber" placeholder="QC..." required><button class="btn">Іздеу</button></div></form></div>
-<div class="section-head"><div><h2>Біздің қызметтер</h2><p class="muted">Өзіңізге ыңғайлы жеткізу түрін таңдаңыз.</p></div><button class="btn light" data-go="services">Барлығын көру →</button></div><div class="service-grid" id="homeServices"></div>
-<div class="grid three" style="margin-top:20px"><div class="panel"><h3>🛡 Қауіпсіздік</h3><p class="muted">Тапсырыстарды реттелген жүйеде сақтау.</p></div><div class="panel"><h3>⌕ Онлайн қадағалау</h3><p class="muted">Жеткізілім мәртебесі мен тарихын қарау.</p></div><div class="panel"><h3>⚡ Жылдамдық</h3><p class="muted">Қызметті таңдау және рәсімдеу бір жерде.</p></div></div>
+    <div class="hero">
+        <div>
+            <div class="eyebrow">QANAT COURIER · ЖЕТКІЗУ ҚЫЗМЕТІ</div>
+            <h2>Сәлемдемеңізді оңай және сенімді жеткізіңіз</h2>
+            <p>Қызмет таңдаңыз, тапсырыс беріңіз және жеткізілімнің әр кезеңін бір жерден бақылаңыз.</p>
+            <button class="btn" data-go="services">Қызметтерді қарау →</button>
+        </div>
+
+        <form id="homeTrack" class="hero-form">
+            <h3>Сәлемдемені қадағалау</h3>
+            <label for="homeNumber">Трек-нөмір</label>
+            <div class="form-row" style="margin-top:8px">
+                <input id="homeNumber" placeholder="QC..." required>
+                <button class="btn">Іздеу</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="section-head">
+        <div>
+            <h2>Біздің қызметтер</h2>
+            <p class="muted">Өзіңізге ыңғайлы жеткізу түрін таңдаңыз.</p>
+        </div>
+        <button class="btn light" data-go="services">Барлығын көру →</button>
+    </div>
+
+    <div class="service-grid" id="homeServices"></div>
+
+    <div class="grid three" style="margin-top:20px">
+        <div class="panel">
+            <h3>🛡 Қауіпсіздік</h3>
+            <p class="muted">Тапсырыстарды реттелген жүйеде сақтау.</p>
+        </div>
+        <div class="panel">
+            <h3>⌕ Онлайн қадағалау</h3>
+            <p class="muted">Жеткізілім мәртебесі мен тарихын қарау.</p>
+        </div>
+        <div class="panel">
+            <h3>⚡ Жылдамдық</h3>
+            <p class="muted">Қызметті таңдау және рәсімдеу бір жерде.</p>
+        </div>
+    </div>
 </section>
+
+<!-- Басқару тақтасы -->
+
 <section class="section" id="view-dashboard">
-<div class="section-head"><div><h2 id="welcome">Қош келдіңіз!</h2><p class="muted" id="dashDescription">Тапсырыстардың ағымдағы жағдайы.</p></div><button class="btn light" id="refreshDashboard">↻ Жаңарту</button></div>
-<div class="stats" id="stats"></div>
-<div class="analytics"><div class="panel"><h2>Соңғы 7 күндегі тапсырыстар</h2><p class="muted">Тапсырыс жасалған күн бойынша</p><div class="chart" id="dailyChart"></div></div><div class="panel"><h2>Жеткізілім мәртебелері</h2><div class="donut-wrap"><div class="donut" id="donut"><div class="donut-hole"><strong id="donutTotal">0</strong><small class="muted">Тапсырыс</small></div></div><div class="legend" id="statusLegend"></div></div></div></div>
-<div class="panel"><div class="section-head"><h2>Соңғы тапсырыстар</h2><button class="btn light small" data-go="orders">Барлығын көру →</button></div><div id="recentOrders"></div></div>
+    <div class="section-head">
+        <div>
+            <h2 id="welcome">Қош келдіңіз!</h2>
+            <p class="muted" id="dashDescription">Тапсырыстардың ағымдағы жағдайы.</p>
+        </div>
+        <button class="btn light" id="refreshDashboard">↻ Жаңарту</button>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="analytics">
+        <div class="panel">
+            <h2>Соңғы 7 күндегі тапсырыстар</h2>
+            <p class="muted">Тапсырыс жасалған күн бойынша</p>
+            <div class="chart" id="dailyChart"></div>
+        </div>
+
+        <div class="panel">
+            <h2>Жеткізілім мәртебелері</h2>
+            <div class="donut-wrap">
+                <div class="donut" id="donut">
+                    <div class="donut-hole">
+                        <strong id="donutTotal">0</strong>
+                        <small class="muted">Тапсырыс</small>
+                    </div>
+                </div>
+                <div class="legend" id="statusLegend"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="section-head">
+            <h2>Соңғы тапсырыстар</h2>
+            <button class="btn light small" data-go="orders">Барлығын көру →</button>
+        </div>
+        <div id="recentOrders"></div>
+    </div>
 </section>
-<section class="section" id="view-services"><div class="section-head"><div><h2>Жеткізу қызметтері</h2><p class="muted">Атауы, санаты және бағасы бойынша іздеңіз.</p></div></div><div class="panel filters"><label class="field">Қызмет атауы<input id="searchService" placeholder="Іздеу..."></label><label class="field">Санат<select id="categoryFilter"><option value="0">Барлық санаттар</option></select></label><label class="field">Ең төменгі баға<input type="number" min="0" id="minPrice" placeholder="0 ₸"></label><label class="field">Ең жоғарғы баға<input type="number" min="0" id="maxPrice" placeholder="Шектеусіз"></label></div><div class="service-grid" id="serviceList"></div><div class="pagination"><button class="btn light" id="prevPage">← Алдыңғы</button><strong id="pageInfo">1 / 1</strong><button class="btn light" id="nextPage">Келесі →</button></div></section>
-<section class="section" id="view-tracking"><div class="panel"><h2>Трек-нөмір арқылы іздеу</h2><form id="trackingForm" class="form-row"><input id="trackingNumber" value="{{ tracking|default('') }}" placeholder="QC..." required><button class="btn">Қадағалау</button></form><div id="trackingNotice"></div></div><div class="panel" id="trackingResult" hidden><div class="section-head"><div><h2 id="trackingTitle"></h2><p class="muted">Жеткізілімнің ағымдағы жағдайы</p></div><div id="trackingStatus"></div></div><div class="history" id="trackingHistory"></div></div></section>
-<section class="section" id="view-account"><div class="grid two" id="guestPanel"><div class="panel"><h2>Жүйеге кіру</h2><form id="loginForm"><label class="field">Email<input name="username" type="email" required autocomplete="username"></label><label class="field">Құпиясөз<input name="password" type="password" required autocomplete="current-password"></label><button class="btn">Кіру</button></form><div id="loginResult"></div></div><div class="panel"><h2>Тіркелу</h2><form id="registerForm"><label class="field">Аты-жөні<input name="name" minlength="2" maxlength="100" required></label><label class="field">Email<input name="email" type="email" required></label><label class="field">Құпиясөз<input name="password" type="password" minlength="6" maxlength="64" required autocomplete="new-password"></label><button class="btn">Тіркелу</button></form><div id="registerResult"></div></div></div><div class="panel" id="userPanel" hidden><h2>Профиль мәліметтері</h2><p id="userName"></p><p id="userEmail"></p><p id="userRole"></p><button class="btn light" id="logoutButton" style="margin-top:15px">Шығу</button></div></section>
-<section class="section" id="view-cart"><div class="grid two"><div class="panel"><h2>Себеттегі қызметтер</h2><div id="cartList"></div><div class="total"><span>Жалпы сома</span><span id="cartTotal">0 ₸</span></div><div id="cartNotice"></div></div><div class="panel"><h2>Тапсырыс рәсімдеу</h2><form id="orderForm"><label class="field">Жіберуші<input name="sender" minlength="2" required></label><label class="field">Қабылдаушы<input name="receiver" minlength="2" required></label><label class="field">Телефон<input name="phone" type="tel" minlength="10" maxlength="20" required></label><label class="field">Қай мекенжайдан<input name="from_address" minlength="5" required></label><label class="field">Қай мекенжайға<input name="to_address" minlength="5" required></label><button class="btn">Тапсырыс беру</button></form><div id="orderResult"></div></div></div></section>
-<section class="section" id="view-orders"><div class="panel"><div class="section-head"><h2 id="ordersTitle">Менің тапсырыстарым</h2><button class="btn light small" id="refreshOrders">↻ Жаңарту</button></div><div class="grid two" style="margin-bottom:14px"><input id="orderSearch" placeholder="Трек-нөмір немесе алушы бойынша іздеу"><select id="orderStatusFilter"><option value="">Барлық мәртебелер</option><option>Қабылданды</option><option>Сұрыптау орталығында</option><option>Жолда</option><option>Курьерге берілді</option><option>Жеткізілді</option></select></div><div id="orderList"></div></div><div class="panel" id="statusPanel" hidden><h2>Жеткізілім мәртебесін өзгерту</h2><form id="statusForm"><div class="grid three"><label class="field">Трек-нөмір<input name="tracking_number" required></label><label class="field">Жаңа мәртебе<select name="status"><option>Сұрыптау орталығында</option><option>Жолда</option><option>Курьерге берілді</option><option>Жеткізілді</option></select></label><label class="field">Орналасқан жері<input name="location" minlength="2" required></label></div><button class="btn">Мәртебені өзгерту</button></form><div id="statusResult"></div></div></section>
-<section class="section" id="view-manage-services"><div class="panel"><div class="section-head"><h2 id="serviceFormTitle">Жаңа қызмет қосу</h2></div><form id="serviceForm"><input type="hidden" name="service_id"><div class="grid three"><label class="field">Қызмет атауы<input name="name" required minlength="2" maxlength="100"></label><label class="field">Санат<select name="category_id" id="adminServiceCategory" required></select></label><label class="field">Бағасы, ₸<input type="number" name="price" min="1" required></label></div><label class="field">Сипаттамасы<textarea name="description" required></textarea></label><div class="actions"><button class="btn">Сақтау</button><button type="reset" class="btn light">Тазалау</button></div></form><div id="serviceResult"></div></div><div class="panel"><h2>Барлық қызметтер</h2><div id="adminServiceList"></div></div></section>
-<section class="section" id="view-categories"><div class="panel"><h2 id="categoryFormTitle">Жаңа санат қосу</h2><form id="categoryForm"><input type="hidden" name="category_edit_id"><label class="field">Санат атауы<input name="name" minlength="2" maxlength="100" required></label><div class="actions"><button class="btn">Сақтау</button><button class="btn light" type="reset">Тазалау</button></div></form><div id="categoryResult"></div></div><div class="panel"><h2>Барлық санаттар</h2><div id="adminCategoryList"></div></div></section>
-<section class="section" id="view-contacts"><div class="panel"><h2>Qanat Courier</h2><p>Қазақстан, Көкшетау қаласы</p><p class="muted" style="margin-top:12px">Курьерлік жеткізілімдерді қадағалауға арналған оқу жобасы.</p><div class="actions" style="margin-top:16px"><a class="btn light" href="/docs" target="_blank" rel="noopener">Swagger UI</a><a class="btn light" href="/redoc" target="_blank" rel="noopener">ReDoc</a></div></div></section>
-<div class="foot">Qanat Courier · 2026 · Курьерлік жеткізілімдерді қадағалау жүйесі</div>
-</main></div>
-<dialog id="serviceDialog"><button class="btn light small close-dialog" id="closeDialog">✕</button><h2 id="detailName"></h2><p id="detailDescription"></p><p class="muted" id="detailCategory"></p><h2 id="detailPrice"></h2></dialog>
-<dialog id="orderDialog"><button class="btn light small close-dialog" id="closeOrderDialog">✕</button><h2 id="orderDetailTitle"></h2><div id="orderDetailContent"></div></dialog>
+
+<!-- Қызметтер каталогы -->
+
+<section class="section" id="view-services">
+    <div class="section-head">
+        <div>
+            <h2>Жеткізу қызметтері</h2>
+            <p class="muted">Атауы, санаты және бағасы бойынша іздеңіз.</p>
+        </div>
+    </div>
+
+    <div class="panel filters">
+        <label class="field">
+            Қызмет атауы
+            <input id="searchService" placeholder="Іздеу...">
+        </label>
+
+        <label class="field">
+            Санат
+            <select id="categoryFilter">
+                <option value="0">Барлық санаттар</option>
+            </select>
+        </label>
+
+        <label class="field">
+            Ең төменгі баға
+            <input type="number" min="0" id="minPrice" placeholder="0 ₸">
+        </label>
+
+        <label class="field">
+            Ең жоғарғы баға
+            <input type="number" min="0" id="maxPrice" placeholder="Шектеусіз">
+        </label>
+    </div>
+
+    <div class="service-grid" id="serviceList"></div>
+
+    <div class="pagination">
+        <button class="btn light" id="prevPage">← Алдыңғы</button>
+        <strong id="pageInfo">1 / 1</strong>
+        <button class="btn light" id="nextPage">Келесі →</button>
+    </div>
+</section>
+
+<!-- Жеткізілімді бақылау -->
+
+<section class="section" id="view-tracking">
+    <div class="panel">
+        <h2>Трек-нөмір арқылы іздеу</h2>
+        <form id="trackingForm" class="form-row">
+            <input id="trackingNumber" value="{{ tracking|default('') }}" placeholder="QC..." required>
+            <button class="btn">Қадағалау</button>
+        </form>
+        <div id="trackingNotice"></div>
+    </div>
+
+    <div class="panel" id="trackingResult" hidden>
+        <div class="section-head">
+            <div>
+                <h2 id="trackingTitle"></h2>
+                <p class="muted">Жеткізілімнің ағымдағы жағдайы</p>
+            </div>
+            <div id="trackingStatus"></div>
+        </div>
+        <div class="history" id="trackingHistory"></div>
+    </div>
+</section>
+
+<!-- ЖАҢА ЖЕКЕ КАБИНЕТ -->
+
+<section class="section" id="view-account">
+
+<div id="guestPanel">
+
+    <!-- Кіру формасы -->
+
+    <div class="panel auth-card" id="loginCard">
+
+        <div class="auth-logo">
+            <div class="brand-mark">▰</div>
+            <div>
+                <strong>Qanat</strong>
+                <small>COURIER</small>
+            </div>
+        </div>
+
+        <h2>Жүйеге кіру</h2>
+        <p class="auth-description">Жеке кабинетіңізге қош келдіңіз!</p>
+
+        <form id="loginForm">
+
+            <label class="field">
+                Электрондық пошта
+                <input name="username" type="email"
+                       placeholder="Email мекенжайы"
+                       required autocomplete="username">
+            </label>
+
+            <label class="field">
+                Құпиясөз
+                <input name="password" type="password"
+                       placeholder="Құпиясөзіңізді енгізіңіз"
+                       required autocomplete="current-password">
+            </label>
+
+            <button class="btn" type="submit">Кіру</button>
+        </form>
+
+        <div id="loginResult" role="status"></div>
+
+        <div class="auth-switch">
+            <p>Аккаунтыңыз жоқ па?</p>
+            <button type="button" id="openRegister">
+                Жаңа аккаунт ашу
+            </button>
+        </div>
+    </div>
+
+    <!-- Тіркелу формасы -->
+
+    <div class="panel auth-card" id="registerCard" hidden>
+
+        <div class="auth-logo">
+            <div class="brand-mark">▰</div>
+            <div>
+                <strong>Qanat</strong>
+                <small>COURIER</small>
+            </div>
+        </div>
+
+        <h2>Тіркелу</h2>
+        <p class="auth-description">Жаңа аккаунт жасаңыз</p>
+
+        <form id="registerForm">
+
+            <label class="field">
+                Аты-жөні
+                <input name="name" minlength="2" maxlength="100"
+                       placeholder="Аты-жөніңіз"
+                       required autocomplete="name">
+            </label>
+
+            <label class="field">
+                Электрондық пошта
+                <input name="email" type="email"
+                       placeholder="Email мекенжайы"
+                       required autocomplete="email">
+            </label>
+
+            <label class="field">
+                Құпиясөз
+                <input name="password" type="password"
+                       minlength="6" maxlength="64"
+                       placeholder="Құпиясөз ойлап табыңыз"
+                       required autocomplete="new-password">
+            </label>
+
+            <button class="btn" type="submit">Тіркелу</button>
+        </form>
+
+        <div id="registerResult" role="status"></div>
+
+        <div class="auth-switch">
+            <p>Аккаунтыңыз бар ма?</p>
+            <button type="button" id="openLogin">
+                Жүйеге кіру
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<!-- Пайдаланушы профилі -->
+
+<div class="panel" id="userPanel" hidden>
+    <h2>Профиль мәліметтері</h2>
+    <p id="userName"></p>
+    <p id="userEmail"></p>
+    <p id="userRole"></p>
+    <button class="btn light" id="logoutButton" style="margin-top:15px">
+        Шығу
+    </button>
+</div>
+
+</section>
+
+<!-- Себет -->
+
+<section class="section" id="view-cart">
+    <div class="grid two">
+        <div class="panel">
+            <h2>Себеттегі қызметтер</h2>
+            <div id="cartList"></div>
+            <div class="total">
+                <span>Жалпы сома</span>
+                <span id="cartTotal">0 ₸</span>
+            </div>
+            <div id="cartNotice"></div>
+        </div>
+
+        <div class="panel">
+            <h2>Тапсырыс рәсімдеу</h2>
+            <form id="orderForm">
+                <label class="field">Жіберуші
+                    <input name="sender" minlength="2" required>
+                </label>
+                <label class="field">Қабылдаушы
+                    <input name="receiver" minlength="2" required>
+                </label>
+                <label class="field">Телефон
+                    <input name="phone" type="tel" minlength="10" maxlength="20" required>
+                </label>
+                <label class="field">Қай мекенжайдан
+                    <input name="from_address" minlength="5" required>
+                </label>
+                <label class="field">Қай мекенжайға
+                    <input name="to_address" minlength="5" required>
+                </label>
+                <button class="btn">Тапсырыс беру</button>
+            </form>
+            <div id="orderResult"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Тапсырыстар -->
+
+<section class="section" id="view-orders">
+    <div class="panel">
+        <div class="section-head">
+            <h2 id="ordersTitle">Менің тапсырыстарым</h2>
+            <button class="btn light small" id="refreshOrders">↻ Жаңарту</button>
+        </div>
+
+        <div class="grid two" style="margin-bottom:14px">
+            <input id="orderSearch" placeholder="Трек-нөмір немесе алушы бойынша іздеу">
+            <select id="orderStatusFilter">
+                <option value="">Барлық мәртебелер</option>
+                <option>Қабылданды</option>
+                <option>Сұрыптау орталығында</option>
+                <option>Жолда</option>
+                <option>Курьерге берілді</option>
+                <option>Жеткізілді</option>
+            </select>
+        </div>
+
+        <div id="orderList"></div>
+    </div>
+
+    <div class="panel" id="statusPanel" hidden>
+        <h2>Жеткізілім мәртебесін өзгерту</h2>
+        <form id="statusForm">
+            <div class="grid three">
+                <label class="field">Трек-нөмір
+                    <input name="tracking_number" required>
+                </label>
+
+                <label class="field">Жаңа мәртебе
+                    <select name="status">
+                        <option>Сұрыптау орталығында</option>
+                        <option>Жолда</option>
+                        <option>Курьерге берілді</option>
+                        <option>Жеткізілді</option>
+                    </select>
+                </label>
+
+                <label class="field">Орналасқан жері
+                    <input name="location" minlength="2" required>
+                </label>
+            </div>
+            <button class="btn">Мәртебені өзгерту</button>
+        </form>
+        <div id="statusResult"></div>
+    </div>
+</section>
+
+<!-- Қызметтерді басқару -->
+
+<section class="section" id="view-manage-services">
+
+    <div class="panel">
+        <div class="section-head">
+            <h2 id="serviceFormTitle">Жаңа қызмет қосу</h2>
+        </div>
+
+        <form id="serviceForm">
+            <input type="hidden" name="service_id">
+
+            <div class="grid three">
+                <label class="field">Қызмет атауы
+                    <input name="name" required minlength="2" maxlength="100">
+                </label>
+
+                <label class="field">Санат
+                    <select name="category_id" id="adminServiceCategory" required></select>
+                </label>
+
+                <label class="field">Бағасы, ₸
+                    <input type="number" name="price" min="1" required>
+                </label>
+            </div>
+
+            <label class="field">Сипаттамасы
+                <textarea name="description" required></textarea>
+            </label>
+
+            <div class="actions">
+                <button class="btn">Сақтау</button>
+                <button type="reset" class="btn light">Тазалау</button>
+            </div>
+        </form>
+        <div id="serviceResult"></div>
+    </div>
+
+    <div class="panel">
+        <h2>Барлық қызметтер</h2>
+        <div id="adminServiceList"></div>
+    </div>
+</section>
+
+<!-- Санаттарды басқару -->
+
+<section class="section" id="view-categories">
+    <div class="panel">
+        <h2 id="categoryFormTitle">Жаңа санат қосу</h2>
+        <form id="categoryForm">
+            <input type="hidden" name="category_edit_id">
+            <label class="field">Санат атауы
+                <input name="name" minlength="2" maxlength="100" required>
+            </label>
+            <div class="actions">
+                <button class="btn">Сақтау</button>
+                <button class="btn light" type="reset">Тазалау</button>
+            </div>
+        </form>
+        <div id="categoryResult"></div>
+    </div>
+
+    <div class="panel">
+        <h2>Барлық санаттар</h2>
+        <div id="adminCategoryList"></div>
+    </div>
+</section>
+
+<!-- Байланыс -->
+
+<section class="section" id="view-contacts">
+    <div class="panel">
+        <h2>Qanat Courier</h2>
+        <p>Қазақстан, Көкшетау қаласы</p>
+        <p class="muted" style="margin-top:12px">
+            Курьерлік жеткізілімдерді қадағалауға арналған оқу жобасы.
+        </p>
+        <div class="actions" style="margin-top:16px">
+            <a class="btn light" href="/docs" target="_blank" rel="noopener">Swagger UI</a>
+            <a class="btn light" href="/redoc" target="_blank" rel="noopener">ReDoc</a>
+        </div>
+    </div>
+</section>
+
+<div class="foot">
+    Qanat Courier · 2026 · Курьерлік жеткізілімдерді қадағалау жүйесі
+</div>
+
+</main>
+</div>
+
+<dialog id="serviceDialog">
+    <button class="btn light small close-dialog" id="closeDialog">✕</button>
+    <h2 id="detailName"></h2>
+    <p id="detailDescription"></p>
+    <p class="muted" id="detailCategory"></p>
+    <h2 id="detailPrice"></h2>
+</dialog>
+
+<dialog id="orderDialog">
+    <button class="btn light small close-dialog" id="closeOrderDialog">✕</button>
+    <h2 id="orderDetailTitle"></h2>
+    <div id="orderDetailContent"></div>
+</dialog>
+
 <script>
 'use strict';
-const el=id=>document.getElementById(id), statusNames=['Қабылданды','Сұрыптау орталығында','Жолда','Курьерге берілді','Жеткізілді'];
-const titles={home:'Басты бет',dashboard:'Басқару тақтасы',services:'Қызметтер каталогы',tracking:'Жеткізілімді бақылау',account:'Жеке кабинет',cart:'Менің себетім',orders:'Тапсырыстар','manage-services':'Қызметтерді басқару',categories:'Санаттарды басқару',contacts:'Байланыс'};
-let token=sessionStorage.getItem('token')||'',user=null,categories=[],orders=[],page=1,pages=1,requestNo=0,activeView='home';
-const money=n=>Number(n||0).toLocaleString('kk-KZ')+' ₸';
-const text=(tag,value,cls)=>{const n=document.createElement(tag);n.textContent=value??'';if(cls)n.className=cls;return n;};
-const btn=(label,fn,cls='')=>{const b=text('button',label,'btn '+cls);b.type='button';b.onclick=()=>Promise.resolve().then(fn).catch(e=>alert(e.message));return b;};
-const fd=f=>Object.fromEntries(new FormData(f));
-function notice(id,value='',error=false){const n=el(id);n.className=value?'notice'+(error?' error':''):'';n.textContent=value;}
-async function api(url,method='GET',data=null){const headers={};if(token)headers.Authorization='Bearer '+token;const opt={method,headers};if(data instanceof URLSearchParams){opt.body=data;headers['Content-Type']='application/x-www-form-urlencoded';}else if(data!==null){opt.body=JSON.stringify(data);headers['Content-Type']='application/json';}const res=await fetch(url,opt);let body;try{body=await res.json();}catch{body={detail:'Сервер қатесі: '+res.status};}if(!res.ok){const d=body.detail;const error=new Error(Array.isArray(d)?d.map(x=>x.loc.join('.')+': '+x.msg).join('; '):d||'Сұраныс орындалмады');error.status=res.status;throw error;}return body;}
-function isAdmin(){return user?.role==='admin';}function allowed(view){if(['dashboard','orders'].includes(view))return !!user;if(view==='cart')return !!user&&!isAdmin();if(['manage-services','categories'].includes(view))return isAdmin();return !!titles[view];}
-function updateNav(){document.querySelectorAll('[data-role]').forEach(n=>{n.hidden=n.dataset.role==='auth'?!user:n.dataset.role==='admin'?!isAdmin():!user||isAdmin();});el('profileName').textContent=user?.name||'Қонақ';el('profileRole').textContent=user?(isAdmin()?'Әкімші':'Пайдаланушы'):'Жүйеге кірмеген';el('avatar').textContent=(user?.name||'Q').charAt(0).toUpperCase();el('headerAccount').textContent=user?'Кабинет':'Кіру';el('guestPanel').hidden=!!user;el('userPanel').hidden=!user;el('statusPanel').hidden=!isAdmin();el('ordersTitle').textContent=isAdmin()?'Барлық тапсырыстар':'Менің тапсырыстарым';el('ordersNav').textContent=el('ordersTitle').textContent;if(user){el('userName').textContent='Аты-жөні: '+user.name;el('userEmail').textContent='Email: '+user.email;el('userRole').textContent='Рөлі: '+el('profileRole').textContent;}}
-function closeMenu(){el('sidebar').classList.remove('open');el('overlay').classList.remove('open');}
-async function show(view,writeHash=true){if(!allowed(view))view=user?'home':'account';activeView=view;document.querySelectorAll('.section').forEach(n=>n.classList.toggle('active',n.id==='view-'+view));document.querySelectorAll('[data-view]').forEach(n=>n.classList.toggle('active',n.dataset.view===view));el('pageTitle').textContent=titles[view];el('breadcrumb').textContent='Qanat Courier / '+titles[view];if(writeHash&&location.hash!=='#'+view)history.replaceState(null,'','#'+view);closeMenu();window.scrollTo(0,0);try{if(view==='home')await loadHome();if(view==='services')await loadCatalog(1);if(view==='cart')await loadCart();if(view==='dashboard'||view==='orders')await loadOrders();if(view==='manage-services')await loadAdminServices();if(view==='categories')renderCategories();}catch(e){alert(e.message);}}
-document.querySelectorAll('[data-view]').forEach(n=>n.onclick=()=>show(n.dataset.view));document.querySelectorAll('[data-go]').forEach(n=>n.onclick=()=>show(n.dataset.go));el('headerAccount').onclick=()=>show('account');el('menuToggle').onclick=()=>{el('sidebar').classList.toggle('open');el('overlay').classList.toggle('open');};el('overlay').onclick=closeMenu;window.addEventListener('hashchange',()=>show(location.hash.slice(1)||'home',false));
-function categoryName(id){return categories.find(c=>Number(c.id)===Number(id))?.name||'Санат көрсетілмеген';}
-async function loadCategories(){categories=await api('/categories');for(const id of ['categoryFilter','adminServiceCategory']){const sel=el(id),old=sel.value;sel.replaceChildren();if(id==='categoryFilter')sel.add(new Option('Барлық санаттар','0'));categories.forEach(c=>sel.add(new Option(c.name,c.id)));if([...sel.options].some(o=>o.value===old))sel.value=old;}if(isAdmin())renderCategories();}
-function serviceCard(service){const card=text('article','','service-card');card.append(text('div','📦','service-icon'),text('h3',service.name),text('p',service.description,'muted'),text('small',categoryName(service.category_id),'muted'),text('div',money(service.price),'price'));const actions=text('div','','actions');actions.append(btn('Толық мәлімет',()=>serviceDetail(service.id),'light small'));if(!isAdmin())actions.append(btn('Себетке қосу',async()=>{if(!user){await show('account');notice('loginResult','Себетке қосу үшін жүйеге кіріңіз.');return;}await api('/cart','POST',{service_id:service.id,quantity:1});await show('cart');notice('cartNotice','Қызмет себетке қосылды');},'small'));card.append(actions);return card;}
-function renderServices(id,items){const list=el(id);list.replaceChildren();if(!items.length)list.append(text('p','Қызмет табылмады','empty'));items.forEach(s=>list.append(serviceCard(s)));}
-async function loadHome(){const data=await api('/catalog?limit=4');renderServices('homeServices',data.items);}
-async function loadCatalog(p=1){const n=++requestNo;const min=Math.max(0,Number(el('minPrice').value)||0),max=el('maxPrice').value===''?2147483647:Math.max(0,Number(el('maxPrice').value));const params=new URLSearchParams({search:el('searchService').value.trim(),category_id:el('categoryFilter').value||'0',min_price:min,max_price:max,page:p,limit:4});const data=await api('/catalog?'+params);if(n!==requestNo)return;pages=Math.max(1,data.pages);if(p>pages)return loadCatalog(pages);page=data.page;el('pageInfo').textContent=page+' / '+pages;el('prevPage').disabled=page<=1;el('nextPage').disabled=page>=pages;renderServices('serviceList',data.items);}
-for(const id of ['searchService','minPrice','maxPrice','categoryFilter'])el(id).addEventListener(id==='categoryFilter'?'change':'input',()=>loadCatalog(1).catch(e=>{el('serviceList').textContent=e.message;}));el('prevPage').onclick=()=>loadCatalog(page-1).catch(e=>alert(e.message));el('nextPage').onclick=()=>loadCatalog(page+1).catch(e=>alert(e.message));
-async function serviceDetail(id){const s=await api('/services/'+id);el('detailName').textContent=s.name;el('detailDescription').textContent=s.description;el('detailCategory').textContent='Санат: '+categoryName(s.category_id);el('detailPrice').textContent=money(s.price);el('serviceDialog').showModal();}el('closeDialog').onclick=()=>el('serviceDialog').close();el('closeOrderDialog').onclick=()=>el('orderDialog').close();
-async function track(number){number=number.trim().toUpperCase();if(!number)return;await show('tracking');el('trackingNumber').value=number;el('trackingResult').hidden=true;notice('trackingNotice');try{const d=await api('/tracking/'+encodeURIComponent(number));el('trackingTitle').textContent=d.tracking_number;el('trackingStatus').replaceChildren(pill(d.status));el('trackingHistory').replaceChildren();d.history.forEach(x=>{const item=text('div','','history-item');item.append(text('h3',x.status),text('p','📍 '+x.location),text('small',x.date,'muted'));el('trackingHistory').append(item);});el('trackingResult').hidden=false;}catch(e){notice('trackingNotice',e.message,true);}}
-el('homeTrack').onsubmit=e=>{e.preventDefault();track(el('homeNumber').value);};el('trackingForm').onsubmit=e=>{e.preventDefault();track(el('trackingNumber').value);};
-el('registerForm').onsubmit=async e=>{e.preventDefault();try{const d=await api('/register','POST',fd(e.target));notice('registerResult',d.message||'Тіркелу аяқталды. Жүйеге кіріңіз.');e.target.reset();}catch(err){notice('registerResult',err.message,true);}};
-el('loginForm').onsubmit=async e=>{e.preventDefault();try{const d=await api('/token','POST',new URLSearchParams(new FormData(e.target)));token=d.access_token;sessionStorage.setItem('token',token);user=await api('/me');updateNav();e.target.reset();if(!isAdmin())await loadCart();await show('dashboard');}catch(err){notice('loginResult',err.message,true);}};
-el('logoutButton').onclick=()=>{sessionStorage.removeItem('token');token='';user=null;orders=[];el('cartBadge').textContent='';updateNav();show('home');};
-function table(headers,rows){const wrap=text('div','','table-wrap'),t=document.createElement('table'),thead=document.createElement('thead'),head=document.createElement('tr'),tbody=document.createElement('tbody');headers.forEach(h=>head.append(text('th',h)));thead.append(head);t.append(thead,tbody);rows.forEach(row=>{const tr=document.createElement('tr');row.forEach(value=>{const td=document.createElement('td');if(value instanceof Node)td.append(value);else td.textContent=value??'';tr.append(td);});tbody.append(tr);});wrap.append(t);return wrap;}
-async function loadCart(){const d=await api('/cart');const items=d.items||[];const list=el('cartList');list.replaceChildren();if(!items.length)list.append(text('p','Себет бос','empty'));else list.append(table(['Қызмет','Саны','Сома',''],items.map(i=>{const q=text('div','','qty');const change=async step=>{await api('/cart/'+i.id,'PUT',{quantity:i.quantity+step});await loadCart();};const minus=btn('−',()=>change(-1),'light small'),plus=btn('+',()=>change(1),'light small');minus.disabled=i.quantity<=1;plus.disabled=i.quantity>=100;q.append(minus,text('strong',i.quantity),plus);return[i.service,q,money(i.price),btn('Жою',async()=>{await api('/cart/'+i.id,'DELETE');await loadCart();},'danger small')];})));el('cartTotal').textContent=money(d.total);el('cartBadge').textContent=items.length?'('+items.reduce((sum,i)=>sum+i.quantity,0)+')':'';}
-el('orderForm').onsubmit=async e=>{e.preventDefault();try{const d=await api('/orders','POST',fd(e.target));notice('orderResult','Тапсырыс қабылданды! Трек-нөмір: '+d.tracking_number);e.target.reset();await loadCart();}catch(err){notice('orderResult',err.message,true);}};
-function pill(s){return text('span',s,'pill '+(s==='Жеткізілді'?'done':s==='Қабылданды'?'pending':'moving'));}
-function orderDetail(o){el('orderDetailTitle').textContent=o.tracking_number;const content=el('orderDetailContent');content.replaceChildren();for(const [k,v] of [['Жіберуші',o.sender],['Қабылдаушы',o.receiver],['Телефон',o.phone],['Қайдан',o.from_address],['Қайда',o.to_address],['Мәртебе',o.status],['Сома',money(o.total_price)]])content.append(text('p',k+': '+(v??'—')));el('orderDialog').showModal();}
-function editStatus(o){show('orders').then(()=>{const f=el('statusForm');f.elements.tracking_number.value=o.tracking_number;f.elements.status.value=statusNames[Math.min(statusNames.indexOf(o.status)+1,4)];f.elements.location.focus();f.scrollIntoView({behavior:'smooth',block:'center'});});}
-function renderOrders(target,list,compact=false){target.replaceChildren();if(!list.length){target.append(text('p','Тапсырыстар табылмады','empty'));return;}const headers=['Трек-нөмір','Қабылдаушы','Мәртебе','Сома','Әрекет'];target.append(table(headers,list.map(o=>{const actions=text('div','','actions');actions.append(btn('Қарау',()=>orderDetail(o),'light small'),btn('Бақылау',()=>track(o.tracking_number),'light small'));if(isAdmin()&&!compact&&o.status!=='Жеткізілді')actions.append(btn('Өзгерту',()=>editStatus(o),'small'));return[o.tracking_number,o.receiver,pill(o.status),money(o.total_price),actions];})));}
-function filterOrders(){const q=el('orderSearch').value.toLocaleLowerCase().trim(),s=el('orderStatusFilter').value;renderOrders(el('orderList'),orders.filter(o=>(!s||o.status===s)&&(!q||[o.tracking_number,o.receiver,o.sender].some(v=>String(v||'').toLocaleLowerCase().includes(q)))));}
-async function loadOrders(){if(!user)return;orders=await api(isAdmin()?'/admin/orders':'/orders');filterOrders();renderDashboard();}
-el('orderSearch').oninput=filterOrders;el('orderStatusFilter').onchange=filterOrders;el('refreshOrders').onclick=()=>loadOrders().catch(e=>alert(e.message));el('refreshDashboard').onclick=el('refreshOrders').onclick;
-el('statusForm').onsubmit=async e=>{e.preventDefault();const f=e.target,d=fd(f);try{const r=await api('/admin/orders/'+encodeURIComponent(d.tracking_number.trim().toUpperCase()),'PUT',{status:d.status,location:d.location});notice('statusResult',r.message);f.reset();await loadOrders();}catch(err){notice('statusResult',err.message,true);}};
-function renderDashboard(){if(!user)return;el('welcome').textContent='Қош келдіңіз, '+user.name+'!';el('dashDescription').textContent=isAdmin()?'Барлық жеткізілімдердің ағымдағы жағдайы.':'Сіздің тапсырыстарыңыздың ағымдағы жағдайы.';const done=orders.filter(o=>o.status==='Жеткізілді').length,pending=orders.filter(o=>o.status==='Қабылданды').length,moving=orders.length-done-pending,sum=orders.reduce((s,o)=>s+Number(o.total_price||0),0);const metrics=[['▣','Барлық тапсырыс',orders.length,'Жалпы саны',''],['✓','Жеткізілді',done,'Аяқталған','green'],['◷','Жеткізу барысында',moving,'Сұрыптау / жолда / курьерде','blue'],['₸',isAdmin()?'Тапсырыстар сомасы':'Менің тапсырыстарымның сомасы',money(sum),'Төлем немесе пайда көрсеткіші емес','purple']];el('stats').replaceChildren();metrics.forEach(([ic,label,value,sub,cls])=>{const card=text('div','','stat'),box=text('div');box.append(text('p',label,'stat-label'),text('div',value,'stat-value'),text('p',sub,'stat-sub'));card.append(text('div',ic,'stat-icon '+cls),box);el('stats').append(card);});const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const key=dateKey(d);return{label:key.slice(8)+'.'+key.slice(5,7),count:orders.filter(o=>String(o.created_at||'').slice(0,10)===key).length};});const peak=Math.max(1,...days.map(d=>d.count));el('dailyChart').replaceChildren();days.forEach(d=>{const col=text('div','','bar-col'),space=text('div','','bar-space'),bar=text('div','','bar');bar.style.height=(d.count/peak*100)+'%';bar.title=d.count+' тапсырыс';space.append(bar);col.append(text('div',d.count,'bar-value'),space,text('div',d.label,'bar-label'));el('dailyChart').append(col);});const data=[['Жеткізілді',done,'#20a36b'],['Жеткізу барысында',moving,'#5488e8'],['Қабылданды',pending,'#f3ad32']];let start=0;const stops=data.map(([,v,c])=>{const end=start+(orders.length?v/orders.length*100:0);const s=c+' '+start+'% '+end+'%';start=end;return s;});el('donut').style.background=orders.length?'conic-gradient('+stops.join(',')+')':'#e9edf3';el('donutTotal').textContent=orders.length;el('statusLegend').replaceChildren();data.forEach(([label,v,c])=>{const row=text('div','','legend-item'),dot=text('span','','dot');dot.style.background=c;row.append(dot,text('span',label),text('strong',v));el('statusLegend').append(row);});renderOrders(el('recentOrders'),orders.slice(0,5),true);}
-async function loadAdminServices(){if(!isAdmin())return;const all=await api('/services');const list=el('adminServiceList');list.replaceChildren();if(!all.length){list.append(text('p','Қызметтер жоқ','empty'));return;}list.append(table(['ID','Қызмет','Санат','Бағасы','Әрекет'],all.map(s=>{const actions=text('div','','actions');actions.append(btn('Өзгерту',()=>{const f=el('serviceForm');for(const k of ['name','description','price','category_id'])f.elements[k].value=s[k];f.elements.service_id.value=s.id;el('serviceFormTitle').textContent='Қызметті өзгерту · ID '+s.id;f.scrollIntoView({behavior:'smooth'});},'light small'),btn('Жою',async()=>{if(!confirm('Қызметті жоясыз ба?'))return;const d=await api('/admin/services/'+s.id,'DELETE');notice('serviceResult',d.message);await loadAdminServices();},'danger small'));return[s.id,s.name,categoryName(s.category_id),money(s.price),actions];})));}
-el('serviceForm').onreset=()=>{el('serviceForm').elements.service_id.value='';el('serviceFormTitle').textContent='Жаңа қызмет қосу';};el('serviceForm').onsubmit=async e=>{e.preventDefault();const f=e.target,d=fd(f),id=d.service_id;try{const r=await api(id?'/admin/services/'+id:'/admin/services',id?'PUT':'POST',{name:d.name,description:d.description,price:Number(d.price),category_id:Number(d.category_id)});notice('serviceResult',r.message);f.reset();await loadAdminServices();}catch(err){notice('serviceResult',err.message,true);}};
-function renderCategories(){const list=el('adminCategoryList');list.replaceChildren();if(!categories.length){list.append(text('p','Санаттар жоқ','empty'));return;}list.append(table(['ID','Санат атауы','Әрекет'],categories.map(c=>{const actions=text('div','','actions');actions.append(btn('Өзгерту',()=>{const f=el('categoryForm');f.elements.category_edit_id.value=c.id;f.elements.name.value=c.name;el('categoryFormTitle').textContent='Санатты өзгерту · ID '+c.id;f.scrollIntoView({behavior:'smooth'});},'light small'),btn('Жою',async()=>{if(!confirm('Санатты жоясыз ба?'))return;const d=await api('/admin/categories/'+c.id,'DELETE');notice('categoryResult',d.message);await loadCategories();},'danger small'));return[c.id,c.name,actions];})));}
-el('categoryForm').onreset=()=>{el('categoryForm').elements.category_edit_id.value='';el('categoryFormTitle').textContent='Жаңа санат қосу';};el('categoryForm').onsubmit=async e=>{e.preventDefault();const f=e.target,d=fd(f),id=d.category_edit_id;try{const r=await api(id?'/admin/categories/'+id:'/admin/categories',id?'PUT':'POST',{name:d.name});notice('categoryResult',r.message);f.reset();await loadCategories();}catch(err){notice('categoryResult',err.message,true);}};
-async function start(){try{if(token){try{user=await api('/me');}catch(e){if(e.status===401){sessionStorage.removeItem('token');token='';}else throw e;}}updateNav();await loadCategories();if(user&&!isAdmin())await loadCart();}catch(e){alert(e.message);}const tracking=new URLSearchParams(location.search).get('tracking');if(tracking){await track(tracking);return;}await show(location.hash.slice(1)||(user?'dashboard':'home'),false);}
+
+const el = id => document.getElementById(id);
+
+const statusNames = [
+    'Қабылданды',
+    'Сұрыптау орталығында',
+    'Жолда',
+    'Курьерге берілді',
+    'Жеткізілді'
+];
+
+const titles = {
+    home:'Басты бет',
+    dashboard:'Басқару тақтасы',
+    services:'Қызметтер каталогы',
+    tracking:'Жеткізілімді бақылау',
+    account:'Жеке кабинет',
+    cart:'Менің себетім',
+    orders:'Тапсырыстар',
+    'manage-services':'Қызметтерді басқару',
+    categories:'Санаттарды басқару',
+    contacts:'Байланыс'
+};
+
+let token = sessionStorage.getItem('token') || '';
+let user = null;
+let categories = [];
+let orders = [];
+let page = 1;
+let pages = 1;
+let requestNo = 0;
+let activeView = 'home';
+
+const money = n => Number(n || 0).toLocaleString('kk-KZ') + ' ₸';
+
+const text = (tag,value,cls) => {
+    const n = document.createElement(tag);
+    n.textContent = value ?? '';
+    if(cls) n.className = cls;
+    return n;
+};
+
+const btn = (label,fn,cls='') => {
+    const b = text('button',label,'btn '+cls);
+    b.type = 'button';
+    b.onclick = () => Promise.resolve()
+        .then(fn)
+        .catch(e => alert(e.message));
+    return b;
+};
+
+const fd = f => Object.fromEntries(new FormData(f));
+
+function notice(id,value='',error=false){
+    const n = el(id);
+    n.className = value ? 'notice' + (error?' error':'') : '';
+    n.textContent = value;
+}
+
+async function api(url,method='GET',data=null){
+    const headers = {};
+
+    if(token) headers.Authorization = 'Bearer '+token;
+
+    const opt = {method,headers};
+
+    if(data instanceof URLSearchParams){
+        opt.body = data;
+        headers['Content-Type'] = 'application/x-www-form-urlencoded';
+    }else if(data !== null){
+        opt.body = JSON.stringify(data);
+        headers['Content-Type'] = 'application/json';
+    }
+
+    const res = await fetch(url,opt);
+    let body;
+
+    try{
+        body = await res.json();
+    }catch{
+        body = {detail:'Сервер қатесі: '+res.status};
+    }
+
+    if(!res.ok){
+        const d = body.detail;
+        const error = new Error(
+            Array.isArray(d)
+            ? d.map(x=>x.loc.join('.')+': '+x.msg).join('; ')
+            : d || 'Сұраныс орындалмады'
+        );
+        error.status = res.status;
+        throw error;
+    }
+
+    return body;
+}
+
+function isAdmin(){
+    return user?.role === 'admin';
+}
+
+function allowed(view){
+    if(['dashboard','orders'].includes(view)) return !!user;
+    if(view === 'cart') return !!user && !isAdmin();
+    if(['manage-services','categories'].includes(view)) return isAdmin();
+    return !!titles[view];
+}
+
+/* Кіру және тіркелу формаларын ауыстыру */
+
+function switchAuth(register=false){
+    el('loginCard').hidden = register;
+    el('registerCard').hidden = !register;
+    notice('loginResult');
+    notice('registerResult');
+    el('loginForm').elements.password.value = '';
+    el('registerForm').elements.password.value = '';
+}
+
+el('openRegister').onclick = () => {
+    switchAuth(true);
+    el('registerForm').elements.name.focus();
+};
+
+el('openLogin').onclick = () => {
+    switchAuth(false);
+    el('loginForm').elements.username.focus();
+};
+
+function updateNav(){
+    document.querySelectorAll('[data-role]').forEach(n=>{
+        n.hidden = n.dataset.role === 'auth'
+            ? !user
+            : n.dataset.role === 'admin'
+            ? !isAdmin()
+            : !user || isAdmin();
+    });
+
+    el('profileName').textContent = user?.name || 'Қонақ';
+    el('profileRole').textContent = user
+        ? (isAdmin()?'Әкімші':'Пайдаланушы')
+        : 'Жүйеге кірмеген';
+
+    el('avatar').textContent = (user?.name || 'Q').charAt(0).toUpperCase();
+    el('headerAccount').textContent = user ? 'Кабинет' : 'Кіру';
+    el('guestPanel').hidden = !!user;
+    el('userPanel').hidden = !user;
+    el('statusPanel').hidden = !isAdmin();
+
+    el('ordersTitle').textContent = isAdmin()
+        ? 'Барлық тапсырыстар'
+        : 'Менің тапсырыстарым';
+
+    el('ordersNav').textContent = el('ordersTitle').textContent;
+
+    if(user){
+        el('userName').textContent = 'Аты-жөні: '+user.name;
+        el('userEmail').textContent = 'Email: '+user.email;
+        el('userRole').textContent = 'Рөлі: '+el('profileRole').textContent;
+    }
+}
+
+function closeMenu(){
+    el('sidebar').classList.remove('open');
+    el('overlay').classList.remove('open');
+}
+
+async function show(view,writeHash=true){
+
+    if(!allowed(view)) view = user ? 'home' : 'account';
+
+    activeView = view;
+
+    document.querySelectorAll('.section').forEach(n=>{
+        n.classList.toggle('active',n.id === 'view-'+view);
+    });
+
+    document.querySelectorAll('[data-view]').forEach(n=>{
+        n.classList.toggle('active',n.dataset.view === view);
+    });
+
+    el('pageTitle').textContent = titles[view];
+    el('breadcrumb').textContent = 'Qanat Courier / '+titles[view];
+
+    if(writeHash && location.hash !== '#'+view){
+        history.replaceState(null,'','#'+view);
+    }
+
+    if(view === 'account' && !user) switchAuth(false);
+
+    closeMenu();
+    window.scrollTo(0,0);
+
+    try{
+        if(view === 'home') await loadHome();
+        if(view === 'services') await loadCatalog(1);
+        if(view === 'cart') await loadCart();
+        if(view === 'dashboard' || view === 'orders') await loadOrders();
+        if(view === 'manage-services') await loadAdminServices();
+        if(view === 'categories') renderCategories();
+    }catch(e){
+        alert(e.message);
+    }
+}
+
+document.querySelectorAll('[data-view]').forEach(n=>{
+    n.onclick = () => show(n.dataset.view);
+});
+
+document.querySelectorAll('[data-go]').forEach(n=>{
+    n.onclick = () => show(n.dataset.go);
+});
+
+el('headerAccount').onclick = () => show('account');
+
+el('menuToggle').onclick = () => {
+    el('sidebar').classList.toggle('open');
+    el('overlay').classList.toggle('open');
+};
+
+el('overlay').onclick = closeMenu;
+
+window.addEventListener('hashchange',()=>{
+    show(location.hash.slice(1)||'home',false);
+});
+
+function categoryName(id){
+    return categories.find(c=>Number(c.id)===Number(id))?.name
+        || 'Санат көрсетілмеген';
+}
+
+async function loadCategories(){
+    categories = await api('/categories');
+
+    for(const id of ['categoryFilter','adminServiceCategory']){
+        const sel = el(id);
+        const old = sel.value;
+
+        sel.replaceChildren();
+
+        if(id === 'categoryFilter'){
+            sel.add(new Option('Барлық санаттар','0'));
+        }
+
+        categories.forEach(c=>sel.add(new Option(c.name,c.id)));
+
+        if([...sel.options].some(o=>o.value===old)){
+            sel.value=old;
+        }
+    }
+
+    if(isAdmin()) renderCategories();
+}
+
+function serviceCard(service){
+
+    const card = text('article','','service-card');
+
+    card.append(
+        text('div','📦','service-icon'),
+        text('h3',service.name),
+        text('p',service.description,'muted'),
+        text('small',categoryName(service.category_id),'muted'),
+        text('div',money(service.price),'price')
+    );
+
+    const actions = text('div','','actions');
+
+    actions.append(
+        btn('Толық мәлімет',()=>serviceDetail(service.id),'light small')
+    );
+
+    if(!isAdmin()){
+        actions.append(
+            btn('Себетке қосу',async()=>{
+
+                if(!user){
+                    await show('account');
+                    notice('loginResult','Себетке қосу үшін жүйеге кіріңіз.');
+                    return;
+                }
+
+                await api('/cart','POST',{
+                    service_id:service.id,
+                    quantity:1
+                });
+
+                await show('cart');
+
+                notice('cartNotice','Қызмет себетке қосылды');
+
+            },'small')
+        );
+    }
+
+    card.append(actions);
+
+    return card;
+}
+
+function renderServices(id,items){
+    const list = el(id);
+    list.replaceChildren();
+
+    if(!items.length){
+        list.append(text('p','Қызмет табылмады','empty'));
+    }
+
+    items.forEach(s=>list.append(serviceCard(s)));
+}
+
+async function loadHome(){
+    const data = await api('/catalog?limit=4');
+    renderServices('homeServices',data.items);
+}
+
+async function loadCatalog(p=1){
+
+    const n = ++requestNo;
+
+    const min = Math.max(0,Number(el('minPrice').value)||0);
+
+    const max = el('maxPrice').value === ''
+        ? 2147483647
+        : Math.max(0,Number(el('maxPrice').value));
+
+    const params = new URLSearchParams({
+        search:el('searchService').value.trim(),
+        category_id:el('categoryFilter').value||'0',
+        min_price:min,
+        max_price:max,
+        page:p,
+        limit:4
+    });
+
+    const data = await api('/catalog?'+params);
+
+    if(n !== requestNo) return;
+
+    pages = Math.max(1,data.pages);
+
+    if(p > pages) return loadCatalog(pages);
+
+    page = data.page;
+
+    el('pageInfo').textContent = page+' / '+pages;
+    el('prevPage').disabled = page <= 1;
+    el('nextPage').disabled = page >= pages;
+
+    renderServices('serviceList',data.items);
+}
+
+for(const id of ['searchService','minPrice','maxPrice','categoryFilter']){
+    el(id).addEventListener(
+        id === 'categoryFilter' ? 'change' : 'input',
+        ()=>loadCatalog(1).catch(e=>{
+            el('serviceList').textContent = e.message;
+        })
+    );
+}
+
+el('prevPage').onclick = ()=>loadCatalog(page-1).catch(e=>alert(e.message));
+el('nextPage').onclick = ()=>loadCatalog(page+1).catch(e=>alert(e.message));
+
+async function serviceDetail(id){
+
+    const s = await api('/services/'+id);
+
+    el('detailName').textContent = s.name;
+    el('detailDescription').textContent = s.description;
+    el('detailCategory').textContent = 'Санат: '+categoryName(s.category_id);
+    el('detailPrice').textContent = money(s.price);
+
+    el('serviceDialog').showModal();
+}
+
+el('closeDialog').onclick = ()=>el('serviceDialog').close();
+el('closeOrderDialog').onclick = ()=>el('orderDialog').close();
+
+/* Жеткізілімді іздеу */
+
+async function track(number){
+
+    number = number.trim().toUpperCase();
+
+    if(!number) return;
+
+    await show('tracking');
+
+    el('trackingNumber').value = number;
+    el('trackingResult').hidden = true;
+
+    notice('trackingNotice');
+
+    try{
+
+        const d = await api('/tracking/'+encodeURIComponent(number));
+
+        el('trackingTitle').textContent = d.tracking_number;
+        el('trackingStatus').replaceChildren(pill(d.status));
+        el('trackingHistory').replaceChildren();
+
+        d.history.forEach(x=>{
+
+            const item = text('div','','history-item');
+
+            item.append(
+                text('h3',x.status),
+                text('p','📍 '+x.location),
+                text('small',x.date,'muted')
+            );
+
+            el('trackingHistory').append(item);
+        });
+
+        el('trackingResult').hidden = false;
+
+    }catch(e){
+        notice('trackingNotice',e.message,true);
+    }
+}
+
+el('homeTrack').onsubmit = e=>{
+    e.preventDefault();
+    track(el('homeNumber').value);
+};
+
+el('trackingForm').onsubmit = e=>{
+    e.preventDefault();
+    track(el('trackingNumber').value);
+};
+
+/* Тіркелу */
+
+el('registerForm').onsubmit = async e=>{
+
+    e.preventDefault();
+
+    const form = e.target;
+    const data = fd(form);
+
+    try{
+
+        const d = await api('/register','POST',data);
+
+        form.reset();
+
+        switchAuth(false);
+
+        el('loginForm').elements.username.value = data.email;
+
+        notice(
+            'loginResult',
+            d.message || 'Тіркелу сәтті аяқталды. Енді жүйеге кіріңіз.'
+        );
+
+        el('loginForm').elements.password.focus();
+
+    }catch(err){
+        notice('registerResult',err.message,true);
+    }
+};
+
+/* Жүйеге кіру */
+
+el('loginForm').onsubmit = async e=>{
+
+    e.preventDefault();
+
+    try{
+
+        const d = await api(
+            '/token',
+            'POST',
+            new URLSearchParams(new FormData(e.target))
+        );
+
+        token = d.access_token;
+
+        sessionStorage.setItem('token',token);
+
+        user = await api('/me');
+
+        updateNav();
+
+        e.target.reset();
+
+        notice('loginResult');
+
+        if(!isAdmin()) await loadCart();
+
+        await show('dashboard');
+
+    }catch(err){
+
+        if(err.status === 401){
+            sessionStorage.removeItem('token');
+            token = '';
+            user = null;
+            updateNav();
+            notice('loginResult','Email немесе құпиясөз қате.',true);
+        }else{
+            notice('loginResult',err.message,true);
+        }
+    }
+};
+
+el('logoutButton').onclick = ()=>{
+
+    sessionStorage.removeItem('token');
+
+    token = '';
+    user = null;
+    orders = [];
+
+    el('cartBadge').textContent = '';
+
+    switchAuth(false);
+
+    updateNav();
+
+    show('home');
+};
+
+/* Кесте құру */
+
+function table(headers,rows){
+
+    const wrap = text('div','','table-wrap');
+    const t = document.createElement('table');
+    const thead = document.createElement('thead');
+    const head = document.createElement('tr');
+    const tbody = document.createElement('tbody');
+
+    headers.forEach(h=>head.append(text('th',h)));
+
+    thead.append(head);
+    t.append(thead,tbody);
+
+    rows.forEach(row=>{
+
+        const tr = document.createElement('tr');
+
+        row.forEach(value=>{
+
+            const td = document.createElement('td');
+
+            if(value instanceof Node){
+                td.append(value);
+            }else{
+                td.textContent = value ?? '';
+            }
+
+            tr.append(td);
+        });
+
+        tbody.append(tr);
+    });
+
+    wrap.append(t);
+
+    return wrap;
+}
+
+/* Себет */
+
+async function loadCart(){
+
+    const d = await api('/cart');
+
+    const items = d.items || [];
+    const list = el('cartList');
+
+    list.replaceChildren();
+
+    if(!items.length){
+
+        list.append(text('p','Себет бос','empty'));
+
+    }else{
+
+        list.append(
+            table(['Қызмет','Саны','Сома',''],items.map(i=>{
+
+                const q = text('div','','qty');
+
+                const change = async step=>{
+                    await api('/cart/'+i.id,'PUT',{
+                        quantity:i.quantity+step
+                    });
+                    await loadCart();
+                };
+
+                const minus = btn('−',()=>change(-1),'light small');
+                const plus = btn('+',()=>change(1),'light small');
+
+                minus.disabled = i.quantity <= 1;
+                plus.disabled = i.quantity >= 100;
+
+                q.append(minus,text('strong',i.quantity),plus);
+
+                return [
+                    i.service,
+                    q,
+                    money(i.price),
+                    btn('Жою',async()=>{
+                        await api('/cart/'+i.id,'DELETE');
+                        await loadCart();
+                    },'danger small')
+                ];
+            }))
+        );
+    }
+
+    el('cartTotal').textContent = money(d.total);
+
+    el('cartBadge').textContent = items.length
+        ? '('+items.reduce((sum,i)=>sum+i.quantity,0)+')'
+        : '';
+}
+
+el('orderForm').onsubmit = async e=>{
+
+    e.preventDefault();
+
+    try{
+
+        const d = await api('/orders','POST',fd(e.target));
+
+        notice('orderResult','Тапсырыс қабылданды! Трек-нөмір: '+d.tracking_number);
+
+        e.target.reset();
+
+        await loadCart();
+
+    }catch(err){
+        notice('orderResult',err.message,true);
+    }
+};
+
+/* Тапсырыстар */
+
+function pill(s){
+    return text(
+        'span',
+        s,
+        'pill '+(
+            s === 'Жеткізілді'
+            ? 'done'
+            : s === 'Қабылданды'
+            ? 'pending'
+            : 'moving'
+        )
+    );
+}
+
+function orderDetail(o){
+
+    el('orderDetailTitle').textContent = o.tracking_number;
+
+    const content = el('orderDetailContent');
+
+    content.replaceChildren();
+
+    for(const [k,v] of [
+        ['Жіберуші',o.sender],
+        ['Қабылдаушы',o.receiver],
+        ['Телефон',o.phone],
+        ['Қайдан',o.from_address],
+        ['Қайда',o.to_address],
+        ['Мәртебе',o.status],
+        ['Сома',money(o.total_price)]
+    ]){
+        content.append(text('p',k+': '+(v??'—')));
+    }
+
+    el('orderDialog').showModal();
+}
+
+function editStatus(o){
+
+    show('orders').then(()=>{
+
+        const f = el('statusForm');
+
+        f.elements.tracking_number.value = o.tracking_number;
+
+        f.elements.status.value =
+            statusNames[Math.min(statusNames.indexOf(o.status)+1,4)];
+
+        f.elements.location.focus();
+
+        f.scrollIntoView({behavior:'smooth',block:'center'});
+    });
+}
+
+function renderOrders(target,list,compact=false){
+
+    target.replaceChildren();
+
+    if(!list.length){
+        target.append(text('p','Тапсырыстар табылмады','empty'));
+        return;
+    }
+
+    const headers = [
+        'Трек-нөмір',
+        'Қабылдаушы',
+        'Мәртебе',
+        'Сома',
+        'Әрекет'
+    ];
+
+    target.append(
+        table(headers,list.map(o=>{
+
+            const actions = text('div','','actions');
+
+            actions.append(
+                btn('Қарау',()=>orderDetail(o),'light small'),
+                btn('Бақылау',()=>track(o.tracking_number),'light small')
+            );
+
+            if(isAdmin() && !compact && o.status !== 'Жеткізілді'){
+                actions.append(btn('Өзгерту',()=>editStatus(o),'small'));
+            }
+
+            return [
+                o.tracking_number,
+                o.receiver,
+                pill(o.status),
+                money(o.total_price),
+                actions
+            ];
+        }))
+    );
+}
+
+function filterOrders(){
+
+    const q = el('orderSearch').value.toLocaleLowerCase().trim();
+    const s = el('orderStatusFilter').value;
+
+    renderOrders(
+        el('orderList'),
+        orders.filter(o=>
+            (!s || o.status === s) &&
+            (!q || [o.tracking_number,o.receiver,o.sender]
+                .some(v=>String(v||'').toLocaleLowerCase().includes(q)))
+        )
+    );
+}
+
+async function loadOrders(){
+
+    if(!user) return;
+
+    orders = await api(isAdmin()?'/admin/orders':'/orders');
+
+    filterOrders();
+    renderDashboard();
+}
+
+el('orderSearch').oninput = filterOrders;
+el('orderStatusFilter').onchange = filterOrders;
+
+el('refreshOrders').onclick = ()=>loadOrders().catch(e=>alert(e.message));
+el('refreshDashboard').onclick = el('refreshOrders').onclick;
+
+el('statusForm').onsubmit = async e=>{
+
+    e.preventDefault();
+
+    const f = e.target;
+    const d = fd(f);
+
+    try{
+
+        const r = await api(
+            '/admin/orders/'+encodeURIComponent(d.tracking_number.trim().toUpperCase()),
+            'PUT',
+            {
+                status:d.status,
+                location:d.location
+            }
+        );
+
+        notice('statusResult',r.message);
+
+        f.reset();
+
+        await loadOrders();
+
+    }catch(err){
+        notice('statusResult',err.message,true);
+    }
+};
+
+/* Басқару тақтасы */
+
+function renderDashboard(){
+
+    if(!user) return;
+
+    el('welcome').textContent = 'Қош келдіңіз, '+user.name+'!';
+
+    el('dashDescription').textContent = isAdmin()
+        ? 'Барлық жеткізілімдердің ағымдағы жағдайы.'
+        : 'Сіздің тапсырыстарыңыздың ағымдағы жағдайы.';
+
+    const done = orders.filter(o=>o.status==='Жеткізілді').length;
+    const pending = orders.filter(o=>o.status==='Қабылданды').length;
+    const moving = orders.length-done-pending;
+
+    const sum = orders.reduce(
+        (s,o)=>s+Number(o.total_price||0),0
+    );
+
+    const metrics = [
+        ['▣','Барлық тапсырыс',orders.length,'Жалпы саны',''],
+        ['✓','Жеткізілді',done,'Аяқталған','green'],
+        ['◷','Жеткізу барысында',moving,'Сұрыптау / жолда / курьерде','blue'],
+        ['₸',isAdmin()?'Тапсырыстар сомасы':'Менің тапсырыстарымның сомасы',
+         money(sum),'Төлем немесе пайда көрсеткіші емес','purple']
+    ];
+
+    el('stats').replaceChildren();
+
+    metrics.forEach(([ic,label,value,sub,cls])=>{
+
+        const card = text('div','','stat');
+        const box = text('div');
+
+        box.append(
+            text('p',label,'stat-label'),
+            text('div',value,'stat-value'),
+            text('p',sub,'stat-sub')
+        );
+
+        card.append(text('div',ic,'stat-icon '+cls),box);
+
+        el('stats').append(card);
+    });
+
+    const dateKey = d=>[
+        d.getFullYear(),
+        String(d.getMonth()+1).padStart(2,'0'),
+        String(d.getDate()).padStart(2,'0')
+    ].join('-');
+
+    const days = Array.from({length:7},(_,i)=>{
+
+        const d = new Date();
+
+        d.setDate(d.getDate()-6+i);
+
+        const key = dateKey(d);
+
+        return {
+            label:key.slice(8)+'.'+key.slice(5,7),
+            count:orders.filter(
+                o=>String(o.created_at||'').slice(0,10)===key
+            ).length
+        };
+    });
+
+    const peak = Math.max(1,...days.map(d=>d.count));
+
+    el('dailyChart').replaceChildren();
+
+    days.forEach(d=>{
+
+        const col = text('div','','bar-col');
+        const space = text('div','','bar-space');
+        const bar = text('div','','bar');
+
+        bar.style.height = (d.count/peak*100)+'%';
+        bar.title = d.count+' тапсырыс';
+
+        space.append(bar);
+
+        col.append(
+            text('div',d.count,'bar-value'),
+            space,
+            text('div',d.label,'bar-label')
+        );
+
+        el('dailyChart').append(col);
+    });
+
+    const data = [
+        ['Жеткізілді',done,'#20a36b'],
+        ['Жеткізу барысында',moving,'#5488e8'],
+        ['Қабылданды',pending,'#f3ad32']
+    ];
+
+    let start = 0;
+
+    const stops = data.map(([,v,c])=>{
+
+        const end = start+(orders.length?v/orders.length*100:0);
+        const s = c+' '+start+'% '+end+'%';
+
+        start = end;
+
+        return s;
+    });
+
+    el('donut').style.background = orders.length
+        ? 'conic-gradient('+stops.join(',')+')'
+        : '#e9edf3';
+
+    el('donutTotal').textContent = orders.length;
+
+    el('statusLegend').replaceChildren();
+
+    data.forEach(([label,v,c])=>{
+
+        const row = text('div','','legend-item');
+        const dot = text('span','','dot');
+
+        dot.style.background = c;
+
+        row.append(dot,text('span',label),text('strong',v));
+
+        el('statusLegend').append(row);
+    });
+
+    renderOrders(el('recentOrders'),orders.slice(0,5),true);
+}
+
+/* Әкімші: қызметтерді басқару */
+
+async function loadAdminServices(){
+
+    if(!isAdmin()) return;
+
+    const all = await api('/services');
+    const list = el('adminServiceList');
+
+    list.replaceChildren();
+
+    if(!all.length){
+        list.append(text('p','Қызметтер жоқ','empty'));
+        return;
+    }
+
+    list.append(
+        table(['ID','Қызмет','Санат','Бағасы','Әрекет'],all.map(s=>{
+
+            const actions = text('div','','actions');
+
+            actions.append(
+
+                btn('Өзгерту',()=>{
+
+                    const f = el('serviceForm');
+
+                    for(const k of ['name','description','price','category_id']){
+                        f.elements[k].value = s[k];
+                    }
+
+                    f.elements.service_id.value = s.id;
+
+                    el('serviceFormTitle').textContent =
+                        'Қызметті өзгерту · ID '+s.id;
+
+                    f.scrollIntoView({behavior:'smooth'});
+
+                },'light small'),
+
+                btn('Жою',async()=>{
+
+                    if(!confirm('Қызметті жоясыз ба?')) return;
+
+                    const d = await api('/admin/services/'+s.id,'DELETE');
+
+                    notice('serviceResult',d.message);
+
+                    await loadAdminServices();
+
+                },'danger small')
+            );
+
+            return [
+                s.id,
+                s.name,
+                categoryName(s.category_id),
+                money(s.price),
+                actions
+            ];
+        }))
+    );
+}
+
+el('serviceForm').onreset = ()=>{
+
+    el('serviceForm').elements.service_id.value = '';
+    el('serviceFormTitle').textContent = 'Жаңа қызмет қосу';
+};
+
+el('serviceForm').onsubmit = async e=>{
+
+    e.preventDefault();
+
+    const f = e.target;
+    const d = fd(f);
+    const id = d.service_id;
+
+    try{
+
+        const r = await api(
+            id?'/admin/services/'+id:'/admin/services',
+            id?'PUT':'POST',
+            {
+                name:d.name,
+                description:d.description,
+                price:Number(d.price),
+                category_id:Number(d.category_id)
+            }
+        );
+
+        notice('serviceResult',r.message);
+
+        f.reset();
+
+        await loadAdminServices();
+
+    }catch(err){
+        notice('serviceResult',err.message,true);
+    }
+};
+
+/* Әкімші: санаттарды басқару */
+
+function renderCategories(){
+
+    const list = el('adminCategoryList');
+
+    list.replaceChildren();
+
+    if(!categories.length){
+        list.append(text('p','Санаттар жоқ','empty'));
+        return;
+    }
+
+    list.append(
+        table(['ID','Санат атауы','Әрекет'],categories.map(c=>{
+
+            const actions = text('div','','actions');
+
+            actions.append(
+
+                btn('Өзгерту',()=>{
+
+                    const f = el('categoryForm');
+
+                    f.elements.category_edit_id.value = c.id;
+                    f.elements.name.value = c.name;
+
+                    el('categoryFormTitle').textContent =
+                        'Санатты өзгерту · ID '+c.id;
+
+                    f.scrollIntoView({behavior:'smooth'});
+
+                },'light small'),
+
+                btn('Жою',async()=>{
+
+                    if(!confirm('Санатты жоясыз ба?')) return;
+
+                    const d = await api('/admin/categories/'+c.id,'DELETE');
+
+                    notice('categoryResult',d.message);
+
+                    await loadCategories();
+
+                },'danger small')
+            );
+
+            return [c.id,c.name,actions];
+        }))
+    );
+}
+
+el('categoryForm').onreset = ()=>{
+
+    el('categoryForm').elements.category_edit_id.value = '';
+
+    el('categoryFormTitle').textContent = 'Жаңа санат қосу';
+};
+
+el('categoryForm').onsubmit = async e=>{
+
+    e.preventDefault();
+
+    const f = e.target;
+    const d = fd(f);
+    const id = d.category_edit_id;
+
+    try{
+
+        const r = await api(
+            id?'/admin/categories/'+id:'/admin/categories',
+            id?'PUT':'POST',
+            {name:d.name}
+        );
+
+        notice('categoryResult',r.message);
+
+        f.reset();
+
+        await loadCategories();
+
+    }catch(err){
+        notice('categoryResult',err.message,true);
+    }
+};
+
+/* Сайтты іске қосу */
+
+async function start(){
+
+    try{
+
+        if(token){
+
+            try{
+                user = await api('/me');
+            }catch(e){
+
+                if(e.status === 401){
+                    sessionStorage.removeItem('token');
+                    token = '';
+                }else{
+                    throw e;
+                }
+            }
+        }
+
+        updateNav();
+
+        await loadCategories();
+
+        if(user && !isAdmin()) await loadCart();
+
+    }catch(e){
+        alert(e.message);
+    }
+
+    const tracking = new URLSearchParams(location.search).get('tracking');
+
+    if(tracking){
+        await track(tracking);
+        return;
+    }
+
+    await show(
+        location.hash.slice(1)||(user?'dashboard':'home'),
+        false
+    );
+}
+
 start();
-</script></body></html>
+
+</script>
+
+</body>
+</html>
